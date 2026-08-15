@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+python-multipart
+gtts
+google-generativeai
+deep-translator
+python-dotenv
+groq
+langdetect
+nltk
+pypdf
+python-docx
+reportlab

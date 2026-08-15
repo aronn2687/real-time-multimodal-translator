@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Real-Time Translator</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <div class="container">
+      
+      <!-- Auth View -->
+      <div id="auth-view">
+        <div class="header" id="main-header">
+          <h1>AI Translator</h1>
+          <p>Real-time neural machine translation.</p>
+          <div class="morphing-text" id="morphing-text">Hello</div>
+        </div>
+
+        <section class="auth-card" id="login-view">
+          <div class="auth-form">
+            <h2>Sign in</h2>
+            <p class="auth-subtitle">Continue to your translator workspace.</p>
+            <input type="text" id="username" placeholder="Username" class="input-field" autocomplete="username">
+            <input type="password" id="password" placeholder="Password" class="input-field" autocomplete="current-password">
+            <p id="login-status" class="form-status" role="alert"></p>
+            <button class="btn btn-primary" id="primary-btn">Sign In</button>
+          </div>
+          <button class="btn btn-ghost auth-switch" id="show-register-btn">New here? Create an account</button>
+        </section>
+
+        <section class="auth-card" id="register-view" style="display: none;">
+          <div class="auth-form">
+            <h2>Create account</h2>
+            <p class="auth-subtitle">Set up your account to start translating.</p>
+            <input type="email" id="register-email" placeholder="Email address" class="input-field" autocomplete="email">
+            <input type="text" id="register-username" placeholder="Choose a username" class="input-field" autocomplete="username">
+            <input type="password" id="register-password" placeholder="Create a strong password" class="input-field" autocomplete="new-password">
+            <input type="password" id="register-confirm-password" placeholder="Confirm password" class="input-field" autocomplete="new-password">
+            <div class="password-guide" id="password-guide">
+              <p>Password requirements:</p>
+              <span data-rule="length">○ 8 or more characters</span>
+              <span data-rule="uppercase">○ At least one uppercase letter</span>
+              <span data-rule="lowercase">○ At least one lowercase letter</span>
+              <span data-rule="number">○ At least one number</span>
+              <span data-rule="special">○ At least one special character</span>
+            </div>
+            <p id="register-status" class="form-status" role="alert"></p>
+            <button class="btn btn-primary" id="register-btn">Create Account</button>
+          </div>
+          <button class="btn btn-ghost auth-switch" id="show-login-btn">Already have an account? Sign in</button>
+        </section>
+      </div>
+
+      <!-- Main App View -->
+      <div id="app-view" style="display: none;">
+        
+        <!-- App Header with Profile Button -->
+        <div class="profile-actions">
+            <button id="profile-btn" class="btn btn-ghost icon-btn" title="Profile" aria-label="Open profile">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Welcome Message -->
+        <div id="welcome-header" class="welcome-header">
+            <h1>AI Translator</h1>
+            <h2><span id="welcome-greeting" class="glitch-text">Welcome back,</span> <span id="welcome-username"></span></h2>
+        </div>
+
+        <div class="app-header">
+          <div class="mode-switcher">
+            <button class="mode-btn active" id="mode-text">Text</button>
+            <button class="mode-btn" id="mode-voice">Voice</button>
+            <button class="mode-btn" id="mode-doc">Document</button>
+            <button class="mode-btn" id="mode-eval">Evaluate</button>
+          </div>
+        </div>
+
+        <div class="translator-panel" id="translator-panel">
+          <div class="lang-selector">
+            <select id="source-lang">
+              <option value="auto">Auto-detect</option>
+              <option value="en">English</option>
+              <option value="es">Spanish</option>
+              <option value="fr">French</option>
+              <option value="my">Burmese</option>
+              <option value="zh-CN">Chinese</option>
+              <option value="ja">Japanese</option>
+              <option value="ko">Korean</option>
+              <option value="de">German</option>
+            </select>
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <select id="target-lang">
+              <option value="en">English</option>
+              <option value="es" selected>Spanish</option>
+              <option value="fr">French</option>
+              <option value="my">Burmese</option>
+              <option value="zh-CN">Chinese</option>
+              <option value="ja">Japanese</option>
+              <option value="ko">Korean</option>
+              <option value="de">German</option>
+            </select>
+          </div>
+          <p id="detected-language" class="detected-language" aria-live="polite"></p>
+
+          <!-- Text Mode Area -->
+          <div id="text-mode-area" class="text-area">
+            <textarea id="input-text" placeholder="Enter text to translate..."></textarea>
+            <button class="btn btn-primary" id="translate-text-btn">Translate</button>
+            <div id="translated-text" class="translated-result"></div>
+          </div>
+
+          <!-- Voice Mode Area -->
+          <div id="voice-mode-area" style="display: none;">
+            <p id="transcription-result" class="transcription-result"></p>
+            <div id="voice-translated-result" class="translated-result"></div>
+
+            <div class="voice-orb-container">
+              <div class="voice-orb" id="mic-btn">
+                <svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
+              </div>
+              <div class="status-text" id="mic-status">Tap to speak</div>
+            </div>
+          </div>
+
+          <!-- Document Mode Area -->
+          <div id="doc-mode-area" class="document-workspace" style="display: none;">
+            <div class="document-intro">
+              <span class="eyebrow">Long-form translation</span>
+              <h3>Bring a document into focus</h3>
+              <p>Upload PDF, DOCX, TXT, or common text files. Longer documents are translated in smaller sections for better reliability.</p>
+            </div>
+            <div class="document-upload-card" id="document-dropzone">
+              <div class="document-icon">↗</div>
+              <strong id="document-file-label">Choose a document</strong>
+              <span>PDF, DOCX, TXT, MD, CSV, JSON, or HTML · up to your available translation quota</span>
+              <input type="file" id="file-upload" accept=".txt,.md,.csv,.json,.html,.htm,.xml,.pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden />
+              <button class="btn btn-secondary" id="select-document-btn" type="button">Browse files</button>
+            </div>
+            <div id="document-summary" class="document-summary" hidden></div>
+            <button class="btn btn-primary" id="translate-doc-btn" style="display: none;">Translate document</button>
+            <p id="doc-status" class="document-status" aria-live="polite"></p>
+
+            <section id="document-reader" class="document-reader" hidden>
+              <div class="reader-header">
+                <div><span class="eyebrow">Translation reader</span><h3 id="reader-title">Translated document</h3></div>
+                <button class="btn btn-primary download-trigger" id="download-doc-btn" type="button" disabled>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 21h14"/></svg>
+                  Download
+                </button>
+              </div>
+              <div class="reader-meta" id="reader-meta"></div>
+              <article id="doc-translated-result" class="reader-content"></article>
+            </section>
+          </div>
+
+          <!-- Evaluation Mode Area -->
+          <div id="eval-mode-area" style="display: none;">
+            <p class="eval-intro">Calculate BLEU Score against Ground Truth</p>
+            <label for="eval-input-text">Source text</label>
+            <textarea id="eval-input-text" class="eval-input" placeholder="Enter text to translate..."></textarea>
+            <label for="eval-reference-text">Reference translation</label>
+            <textarea id="eval-reference-text" class="eval-input" placeholder="Enter the correct translation..."></textarea>
+            <button class="btn btn-primary" id="evaluate-btn">Translate & Evaluate</button>
+            
+            <div id="eval-results" class="eval-results" style="display: none;">
+              <h3>System Output:</h3>
+              <div id="eval-translated-text" class="translated-result"></div>
+              
+              <div class="bleu-card">
+                <h3>BLEU Score</h3>
+                <div id="eval-bleu-score">0.00</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="download-modal" id="download-modal" hidden>
+          <div class="download-backdrop" data-close-download></div>
+          <section class="download-dialog" role="dialog" aria-modal="true" aria-labelledby="download-dialog-title">
+            <button class="download-close" type="button" data-close-download aria-label="Close download options">×</button>
+            <span class="eyebrow">Export translation</span>
+            <h2 id="download-dialog-title">Choose a file format</h2>
+            <p class="download-dialog-copy">Download your translated document in the format that works best for you.</p>
+            <div class="download-options" role="radiogroup" aria-label="File format">
+              <button class="download-option" type="button" data-format=".docx" role="radio" aria-checked="false"><span class="file-type-icon docx">W</span><span><strong>Word document</strong><small>.docx · editable</small></span><span class="option-check">✓</span></button>
+              <button class="download-option" type="button" data-format=".pdf" role="radio" aria-checked="false"><span class="file-type-icon pdf">P</span><span><strong>PDF document</strong><small>.pdf · ready to share</small></span><span class="option-check">✓</span></button>
+              <button class="download-option" type="button" data-format=".txt" role="radio" aria-checked="false"><span class="file-type-icon txt">T</span><span><strong>Plain text</strong><small>.txt · lightweight</small></span><span class="option-check">✓</span></button>
+            </div>
+            <button class="btn btn-primary confirm-download" id="confirm-download-btn" type="button">Download selected format</button>
+            <p class="download-modal-status" id="download-modal-status" aria-live="polite"></p>
+          </section>
+        </div>
+
+        <!-- Profile Panel -->
+        <div class="translator-panel profile-panel" id="profile-panel" style="display: none;">
+            <button id="back-to-app-btn" class="btn btn-ghost back-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                Back
+            </button>
+            <h2>Profile Settings</h2>
+            <div class="field-group">
+                <label for="prof-username">Username</label>
+                <input type="text" id="prof-username" class="input-field" placeholder="Username">
+            </div>
+            <div class="field-group">
+                <label for="prof-email">Email</label>
+                <input type="email" id="prof-email" class="input-field" placeholder="you@example.com">
+            </div>
+            <div class="field-group">
+                <label for="prof-bio">Bio</label>
+                <textarea id="prof-bio" class="input-field" placeholder="A little about you..."></textarea>
+            </div>
+            <div class="field-group">
+                <label for="prof-default-lang">Default Target Language</label>
+                <select id="prof-default-lang" class="input-field">
+                    <option value="en">English</option>
+                    <option value="es">Spanish</option>
+                    <option value="fr">French</option>
+                    <option value="my">Burmese</option>
+                    <option value="zh-CN">Chinese</option>
+                    <option value="ja">Japanese</option>
+                    <option value="ko">Korean</option>
+                    <option value="de">German</option>
+                </select>
+            </div>
+            <div class="field-group">
+                <label for="prof-theme">UI Theme</label>
+                <select id="prof-theme" class="input-field">
+                    <option value="dark">Dark Mode</option>
+                    <option value="light">Light Mode</option>
+                </select>
+            </div>
+            <div class="field-group field-group-last">
+                <label for="prof-ai-provider">AI Voice Provider</label>
+                <select id="prof-ai-provider" class="input-field">
+                    <option value="gemini">Gemini</option>
+                    <option value="groq">Groq (Faster)</option>
+                </select>
+            </div>
+            <button class="btn btn-primary" id="save-profile-btn">Save Profile</button>
+            <button class="btn btn-ghost" id="logout-btn">Sign Out</button>
+            <p id="profile-status"></p>
+        </div>
+
+      </div>
+
+    </div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

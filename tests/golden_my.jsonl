@@ -1,0 +1,30 @@
+{"id": "1", "audio": "g1.wav", "my_reference": "မင်္ဂလာပါ၊ ကျွန်တော်နာမည် အောင်အောင်ပါ။", "en_reference": "Hello, my name is Aung Aung."}
+{"id": "2", "audio": "g2.wav", "my_reference": "ဒီနေ့ ရာသီဥတု ကောင်းပါတယ်။", "en_reference": "The weather is good today."}
+{"id": "3", "audio": "g3.wav", "my_reference": "ခင်ဗျား နေကောင်းလား။", "en_reference": "How are you?"}
+{"id": "4", "audio": "g4.wav", "my_reference": "ကျွန်တော် ဈေးသွားမလို့ပါ။", "en_reference": "I am going to the market."}
+{"id": "5", "audio": "g5.wav", "my_reference": "ဒါက ဘယ်လောက်လဲ ခင်ဗျာ။", "en_reference": "How much is this?"}
+{"id": "6", "audio": "g6.wav", "my_reference": "ကျေးဇူးတင်ပါတယ်။", "en_reference": "Thank you."}
+{"id": "7", "audio": "g7.wav", "my_reference": "ကျွန်မ ကွန်ပျူတာ အလုပ်လုပ်နေပါတယ်။", "en_reference": "I am working on the computer."}
+{"id": "8", "audio": "g8.wav", "my_reference": "မနက်ဖြန် တွေ့ကြမယ်နော်။", "en_reference": "See you tomorrow."}
+{"id": "9", "audio": "g9.wav", "my_reference": "ဒီစာအုပ်က အရမ်းကောင်းတယ်။", "en_reference": "This book is very good."}
+{"id": "10", "audio": "g10.wav", "my_reference": "ကျွန်တော် အင်္ဂလိပ်စာ လေ့လာနေတယ်။", "en_reference": "I am studying English."}
+{"id": "11", "audio": "g11.wav", "my_reference": "ရန်ကုန်မှာ နေပါတယ်။", "en_reference": "I live in Yangon."}
+{"id": "12", "audio": "g12.wav", "my_reference": "သူက ဆရာဝန် တစ်ယောက်ပါ။", "en_reference": "He is a doctor."}
+{"id": "13", "audio": "g13.wav", "my_reference": "လမ်းဘယ်မှာလဲ။", "en_reference": "Where is the road?"}
+{"id": "14", "audio": "g14.wav", "my_reference": "စားပြီးပြီလား။", "en_reference": "Have you eaten?"}
+{"id": "15", "audio": "g15.wav", "my_reference": "ကျွန်တော် မသိဘူး။", "en_reference": "I do not know."}
+{"id": "16", "audio": "g16.wav", "my_reference": "နာရီ ဘယ်လောက်ရှိပြီလဲ။", "en_reference": "What time is it?"}
+{"id": "17", "audio": "g17.wav", "my_reference": "ဖုန်းနံပါတ် ဘယ်လောက်လဲ။", "en_reference": "What is the phone number?"}
+{"id": "18", "audio": "g18.wav", "my_reference": "ဒီမှာ ရပ်ပေးပါ။", "en_reference": "Please stop here."}
+{"id": "19", "audio": "g19.wav", "my_reference": "ငွေရှင်းမယ်။", "en_reference": "I will pay the bill."}
+{"id": "20", "audio": "g20.wav", "my_reference": "အပြင်မှာ မိုးရွာနေတယ်။", "en_reference": "It is raining outside."}
+{"id": "21", "audio": "g21.wav", "my_reference": "ကျွန်တော် ဗိုက်ဆာတယ်။", "en_reference": "I am hungry."}
+{"id": "22", "audio": "g22.wav", "my_reference": "ရေဆာတယ်။", "en_reference": "I am thirsty."}
+{"id": "23", "audio": "g23.wav", "my_reference": "ဘယ်မှာ နေလဲ။", "en_reference": "Where do you live?"}
+{"id": "24", "audio": "g24.wav", "my_reference": "ဘာအလုပ် လုပ်လဲ။", "en_reference": "What work do you do?"}
+{"id": "25", "audio": "g25.wav", "my_reference": "အရမ်း ပူတယ်။", "en_reference": "It is very hot."}
+{"id": "26", "audio": "g26.wav", "my_reference": "အေးတယ်။", "en_reference": "It is cold."}
+{"id": "27", "audio": "g27.wav", "my_reference": "ကော်ဖီ သောက်မလား။", "en_reference": "Will you drink coffee?"}
+{"id": "28", "audio": "g28.wav", "my_reference": "မြန်မာစာ တတ်လား။", "en_reference": "Do you know Burmese?"}
+{"id": "29", "audio": "g29.wav", "my_reference": "နည်းနည်း ပြောတတ်တယ်။", "en_reference": "I can speak a little."}
+{"id": "30", "audio": "g30.wav", "my_reference": "ဝမ်းသာပါတယ်။", "en_reference": "I am glad/happy."}
